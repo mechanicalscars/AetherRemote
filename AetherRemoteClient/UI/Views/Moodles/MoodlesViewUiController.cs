@@ -99,6 +99,7 @@ public class MoodlesViewUiController : IDisposable
             _commandLockoutService.Lock();
             
             var moodle = FilteredMoodles[SelectedMoodleIndex];
+            moodle.Info.Applier = $"{Plugin.CharacterConfiguration.Name}@{Plugin.CharacterConfiguration.World}" ;
             var request = new MoodlesRequest(_selectionManager.GetSelectedFriendCodes(), moodle.Info);
             var response = await _networkService.InvokeAsync<ActionResponse>(HubMethod.Moodles, request).ConfigureAwait(false);
             
